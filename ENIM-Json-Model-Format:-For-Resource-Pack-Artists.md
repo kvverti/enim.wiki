@@ -56,7 +56,7 @@ Here's the breakdown:
   * `flying` (?): (looped) When the entity is flying. Modulated by speed.
   * `interact`: (once per interaction) When a player interacts with the entity by right-clicking, such as chest opening and villager trading.
 * Within each of these are these properties.
-  * `script`: The animation script to use. This is a resource location pointing to a `.abie` file relative to `/models/entity`. See ENIM files for more information.
+  * `script`: The animation script to use. This is a resource location pointing to a `.abie` file relative to `/models/entity`. See ENIM Animation files for more information.
   * `with`: This connects the animation-defined elements with actual elements of the entity. The key is the animation-defined element, the value is the model-defined element.
 
 #### Entitystate Files
