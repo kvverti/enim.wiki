@@ -1,4 +1,4 @@
-Entity animation files contain animation definitions. Animation files are located in the `models/entity/animations` directory with the extension `.enim`. Animations are written in a custom script. Tokens must be separated by whitespace, and files must end with a whitespace character (typically the newline). Below is an example of an animation file:
+Entity animation files contain animation definitions. Animation files are located in the `models/entity/animations` directory with the extension `.abie`. Animations are written in a custom script. Tokens must be separated by whitespace, and files must end with a whitespace character (typically the newline). Below is an example of an animation file:
 ```
 #created by kwerti
 
