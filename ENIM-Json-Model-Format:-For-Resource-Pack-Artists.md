@@ -46,14 +46,16 @@ Here's the breakdown:
   * `origin`: (optional) This is the origin of rotation and scaling for the element, relative to the block region. This defaults to `(0, 0, 0)` and should always be overridden if the element is not static.
   * `rotation`: (optional) This is the initial rotation of the element, before any animations are applied.
   * `scale`: (optional) The scale of the element relative to its rotation origin.
+  * `head`: (optional) Elements with this property as `true` will be rotated in the direction the entity is looking.
+  * `translucent`: (optional) Elements with this property as `true` will support translucent textures.
 * **Animations:** This is the place to animate the model under certain conditions, as follows.
   * `idle`: (looped) When the entity is not controlled by AI.
-  * `moving`: (looped) When the entity is moving. The speed of this animation is modulated by the speed of the entity.
-  * `attack`: (once per attack) When the entity is attacking.
-  * `defend` (?): (once per attack) When the entity is being attacked.
-  * `damaged`: (once per damage) When the entity is damaged.
-  * `swimming` (?): (looped) When the entity is swimming. Also modulated by the speed of the entity.
-  * `flying` (?): (looped) When the entity is flying. Modulated by speed.
+  * `moving`: (looped) When the entity is moving.
+  * `attack`: (once) When the entity is attacking.
+  * `damaged`: (once) When the entity is damaged.
+  * `swimming`: (looped) When the entity is swimming.
+  * `airborne`: (looped) When the entity is off the ground.
+  * `jump`: (once) When the entity jumps.
   * `interact`: (once per interaction) When a player interacts with the entity by right-clicking, such as chest opening and villager trading.
 * Within each of these are these properties.
   * `script`: The animation script to use. This is a resource location pointing to a `.abie` file relative to `/models/entity`. See ENIM Animation files for more information.
