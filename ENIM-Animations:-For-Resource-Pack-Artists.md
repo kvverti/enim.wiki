@@ -8,8 +8,8 @@ freq 1
 
 over 8
 {
-rotate base -0 360.0 -0
-rotate node -0 720.0 -0
+rotate base -0 +360 -0
+rotate node -0 +720 -0
 }
 pause 8
 
@@ -19,8 +19,8 @@ pause 8
     * `over <frames>`: This modifier causes the frame to be interpolated *over* the specified number of frames. A `rotate` statement of `x` degrees is applied as many `rotate`s adding up to `x` degrees, while a `set` statement to `x` degrees is applied as many `set`s ending at `x` degrees.
     * `repeat <times>`: This causes the frame to be repeated the given number of times. Both `rotate` and `set` statements are applied repeatedly.
   * **Statements**
-    * `set <part> <x> <y> <z>`: Sets the angles of the specified part to the specified x, y, and z angles in degrees. The `.0` is required for whole values. A value of `0.0` *will set the rotation to zero;* a special value, `-0` signifies to use the previous angle. For example, if the angles of the part `elem` are initially `(0.0, 30.0, 0.0)`, the part's angles will be `(30.0, 0.0, 0.0)` after `set elem 30.0 0.0 0.0`, but will be `(30.0, 30.0, 0.0)` after `set elem 30.0 -0 -0`.
-    * `rotate <part> <x> <y> <z>`: Rotates the angles of the specified part by the specified degrees. The `.0` is required for whole values. Both an angle of `0.0` and `-0` mean "no rotation", but `-0` should be used because it makes clear that there is no change on that axis.
+    * `set <part> <x> <y> <z>`: Sets the angles of the specified part to the specified x, y, and z angles in degrees. The decimal or sign is required for all values. A value of `0.0` *will set the rotation to zero;* a special value, `-0` signifies to use the previous angle. For example, if the angles of the part `elem` are initially `(0.0, 30.0, 0.0)`, the part's angles will be `(30.0, 0.0, 0.0)` after `set elem 30.0 0.0 0.0`, but will be `(30.0, 30.0, 0.0)` after `set elem 30.0 -0 -0`. Note that the `set` command is not used in the vanilla assets and may be removed in the future.
+    * `rotate <part> <x> <y> <z>`: Rotates the angles of the specified part by the specified degrees. The decimal or sign is required for whole values; however, it is preferred to use the sign. Either `+0` or `-0` can be used to mean "no rotation."
     * `pause <frames>`: Does nothing for the specified number of frames. This statement cannot be used with modifiers or with other statements.
 * **Non-Frame Statements**: These statements do not make up frames, but they provide additional data for the animation.
   * `define <part>`: Defines a part for reference from other statements. The part must be alphanumeric (optionally with underscores) and begin with a letter. `define` statements can appear anywhere in the animation file, but conventionally are listed at the beginning of the file.
