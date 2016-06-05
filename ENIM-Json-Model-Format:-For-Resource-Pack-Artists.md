@@ -6,7 +6,7 @@ Below is an example of a model definition file.
 {
     "imports": {
         "enim:entityImport": ["an_element", "another_element"],
-        "enim:otherFile": ["*"]
+        "enim:otherFile": ["*", "animations:moving"]
     },
     "elements": [
         {
@@ -37,7 +37,7 @@ Below is an example of a model definition file.
 }
 ```
 Here's the breakdown:
-* **Imports:** These are elements imported from other files. Each key is a resource location pointing to a `.json` file relative to the `/models/entity` directory. The one in the example points to `assets/enim/models/entity/entityImport.json`. Each value in the array is the name of the element to import. A special value `"*"`can be used to import all the elements in a particular file. You can only import elements defined within the import file; imports will not be recursively imported.
+* **Imports:** These are properties imported from other files. Each key is a resource location pointing to a `.json` file relative to the `/models/entity` directory. The one in the example points to `assets/enim/models/entity/entityImport.json`. Each value in the array is the name of the property to import. If the value is prefixed by `animations:`, it is treated as an animation, otherwise it is treated as an element. A special value `"*"`can be used to import all the elements or animations in a particular file. You can only import properties defined within the import file; imports will not be recursively imported.
 * **Elements:** This is similar to the elements used in block models, but with slightly different syntax.
   * `name`: The element name is mandatory and must be unique on a per-model basis.
   * `parent`: (optional) In the code, elements can be grouped on the same rendering grid using a parent-child relation. Child elements will rotate and scale relative to the parent element, although they can be rotated and scaled individually as well. The value of this tag is the name of the parent element, or `""`, `null`, or absent if there is no parent.
