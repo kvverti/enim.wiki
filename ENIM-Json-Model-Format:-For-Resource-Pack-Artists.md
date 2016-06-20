@@ -8,6 +8,9 @@ Below is an example of a model definition file.
         "enim:entityImport": ["an_element", "another_element"],
         "enim:otherFile": ["*", "animations:moving"]
     },
+    "overrides": {
+        "another_element": { "scale": 0.5 }
+    },
     "elements": [
         {
           "name": "base",
@@ -48,6 +51,7 @@ Here's the breakdown:
   * `scale`: (optional) The scale of the element relative to its rotation origin.
   * `head`: (optional) Elements with this property as `true` will be rotated in the direction the entity is looking.
   * `translucent`: (optional) Elements with this property as `true` will support translucent textures.
+* **Overrides:** These are alternative properties for certain import elements. Each key in the `overrides` data structure is the name of an imported element. The values are properties to override. Only `rotation` and `scale` may be overridden.
 * **Animations:** This is the place to animate the model under certain conditions, as follows.
   * `idle`: (looped) When the entity is not controlled by AI.
   * `moving`: (looped) When the entity is moving.
@@ -65,28 +69,33 @@ Here's the breakdown:
 Entitystate files are analogous to blockstate files in the 1.8 block model system. Entitystate files specify which model is applied to the entity under which conditions, as well as specify a texture and some default transformations. Below is the entitystate file for the sign.
 ```JSON
 {
-  "states": {
-    "wall_south": { "model": "wall_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667 },
-    "wall_north": { "model": "wall_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 180 },
-    "wall_west" : { "model": "wall_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": -90 },
-    "wall_east" : { "model": "wall_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 90 },
-    "floor_00": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667 },
-    "floor_01": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 2.5 },
-    "floor_02": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 45 },
-    "floor_03": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 67.5 },
-    "floor_04": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 90 },
-    "floor_05": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 112.5 },
-    "floor_06": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 135 },
-    "floor_07": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 157.5 },
-    "floor_08": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": 180 },
-    "floor_09": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": -157.5 },
-    "floor_10": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": -135 },
-    "floor_11": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": -112.5 },
-    "floor_12": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": -90 },
-    "floor_13": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": -67.5 },
-    "floor_14": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": -45 },
-    "floor_15": { "model": "floor_sign", "texture": "entity/sign", "size": [64,32], "scale": 0.667, "y": -22.5 }
-  }
+    "defaults": {
+        "texture": "entity/sign",
+        "size": [64,32]
+    },
+    "states": {
+        "wall_south": { "model": "wall_sign" },
+        "wall_north": { "model": "wall_sign", "y": 180 },
+        "wall_west" : { "model": "wall_sign", "y": -90 },
+        "wall_east" : { "model": "wall_sign", "y": 90 },
+
+        "floor_00": { "model": "floor_sign" },
+        "floor_01": { "model": "floor_sign", "y": 22.5 },
+        "floor_02": { "model": "floor_sign", "y": 45 },
+        "floor_03": { "model": "floor_sign", "y": 67.5 },
+        "floor_04": { "model": "floor_sign", "y": 90 },
+        "floor_05": { "model": "floor_sign", "y": 112.5 },
+        "floor_06": { "model": "floor_sign", "y": 135 },
+        "floor_07": { "model": "floor_sign", "y": 157.5 },
+        "floor_08": { "model": "floor_sign", "y": 180 },
+        "floor_09": { "model": "floor_sign", "y": -157.5 },
+        "floor_10": { "model": "floor_sign", "y": -135 },
+        "floor_11": { "model": "floor_sign", "y": -112.5 },
+        "floor_12": { "model": "floor_sign", "y": -90 },
+        "floor_13": { "model": "floor_sign", "y": -67.5 },
+        "floor_14": { "model": "floor_sign", "y": -45 },
+        "floor_15": { "model": "floor_sign", "y": -22.5 }
+    }
 }
 ```
 The `states` tag contains hard-coded values corresponding to the different states a particular entity can have. Currently, random entity models are not supported for technical reasons. Within each state can be the following defined.
@@ -95,3 +104,5 @@ The `states` tag contains hard-coded values corresponding to the different state
 * `size`: The texture size, specified in block-pixels. A block-pixel is equivalent to 1/16 the length of a block. For a normal definition resource pack, these are generally the dimensions of the image file.
 * `scale`: The model scale. Models are scaled relative to the center of the bottom face of the block on which the entity stands (8, 0, 8).
 * `y`: Works exactly like `y` in vanilla block models.
+
+Entitystate files may contain an optional `defaults` tag, which supplies default values for most entitystate properties (except for `model`).
