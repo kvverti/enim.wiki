@@ -164,8 +164,8 @@ Animations control how the model moves. The different types of animations, in in
 * `greeting`: Plays upon the start of player interaction (right click).
 * `parting`: Plays upon the end of player interaction (right click).
 The animation types `idle`, `moving`, `swimming`, and `airborne` are looped; the others are played once when conditions are satisfied. Within each type tag are the following:
-* `script`: The [AbieScript](../ENIM-Animations%3A-For-Resource-Pack-Artists) file, relative to `models/animations`, that contains the animations definition.
-* `with`: A map that associates the script's [defines](../ENIM-Animations%3A-For-Resource-Pack-Artists#defines) with the model's elements.
+* `script`: The [AbieScript](ENIM-Animations%3A-For-Resource-Pack-Artists) file, relative to `models/animations`, that contains the animations definition.
+* `with`: A map that associates the script's [defines](ENIM-Animations%3A-For-Resource-Pack-Artists#defines) with the model's elements.
 
 #### Example animation tag:
 ```JSON
