@@ -1,25 +1,26 @@
-Entity animation files contain animation definitions. Animation files are located in the `models/entity/animations` directory with the extension `.abie`. Animations are written in a custom script. Tokens must be separated by whitespace, and files must end with a whitespace character (typically the newline). Below is an example of an animation file:
+# Note: this page, like ENIM itself, is a work in progress and may be updated some time after feature are added to ENIM.
+Entity animation files, known as AbieScript files, contain animation definitions. AbieScript files are located in the `models/entity/animations/` directory with the extension `.abie`. Animations are written in a custom script. Tokens must be separated by whitespace, and files must end with a whitespace character (typically the newline). Below is the AbieScript file for the quadruped walking animation:
 ```
-#created by kwerti
+define front_left
+define front_right
+define rear_left
+define rear_right
 
-define node               #defines the define "node"
-define base               #defines "base"
-freq 8                    #all frames are 8x slower
-
-{                         #begins a frame. Both "rotate" commands are part of the same frame.
-rotate base -0 +360 -0
-rotate node -0 +720 -0
-}
-pause 1                   #do nothing for one frame
-shift base -0 +16 +16     #these two "shift" commands are separate frames
-shift base -0 -16 -16
-over 7
+over 20
 {
-shift sine 3 base -0 +8 -0   #sinusoid with amplitude 8 and period 3 per frame
-shift cosine base -0 -0 -12  #sinusoid with amplitude 12
+rotate sine front_left  +30 -0 -0
+rotate sine rear_left   -30 -0 -0
+rotate sine front_right -30 -0 -0
+rotate sine rear_right  +30 -0 -0
 }
 
 ```
+### Why AbieScript?
+Customizable animations are essential to ENIM and they must work with arbitrary model parts. To this end, an animation format must be easy to write and understand as well as be flexible. The JSON model format is simply too verbose toward this end. AbieScript is a command-based language that specifies a sequence of transformations (rotations and translations) of symbolic model elements called [defines](#defines). When resources are reloaded, these scripts are translated into the animations for a model.
+
+### Defines
+Defines are declared with the keyword `define`. A define name must be unique within the animation and must be a valid identifier. Valid identifiers are made up of only letters, numbers, and underscores, and start with a letter. AbieScript identifiers are case-sensitive. This means that `element`, `ELEMENT`, and `Element` are all different. Define declarations may be located anywhere within the file, but they typically appear at the top, before the frame definitions.
+
 * **Frame Definitions:** These are `rotate` and `shift` statements enclosed in braces, representing one frame. Frames are ordered sequentially, but the order of statements within a frame does not matter. If there is only one statement, the braces are optional. Each frame may optionally contain a modifier directly before the opening brace (or before the statement in the case of omitted braces).
   * **Modifiers**
     * `over <frames>`: This modifier causes the frame to be interpolated *over* the specified number of frames. Statements are executed so that the end result as specified is finished after the specified number of frames.
@@ -32,3 +33,16 @@ shift cosine base -0 -0 -12  #sinusoid with amplitude 12
   * `define <part>`: Defines a part for reference from other statements. The part must be alphanumeric (optionally with underscores) and begin with a letter. `define` statements can appear anywhere in the animation file, but conventionally are listed at the beginning of the file.
   * `freq <factor>`: This is analogous to `frametime` in texture animations. The `freq` statement slows down the entire animation by the specified factor, which must be a natural number. It is an error for more than one `freq` statement to appear in the same file.
 * **Comments:** Comments are completely optional and may appear anywhere within the file. Comments begin with the `#` symbol and continue until the end of the line. There are no multiline comments.
+
+### Keyword List
+Below is a list of the AbieScript keywords. These identifiers may not be used as a define name.
+* cosine
+* define
+* freq
+* linear
+* over
+* pause
+* repeat
+* rotate
+* shift
+* sine
