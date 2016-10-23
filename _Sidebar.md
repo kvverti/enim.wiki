@@ -5,9 +5,9 @@
  - [Elements](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#elements)
  - [Overrides](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#overrides)
  - [Animations](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#animations)
-- Entity state files
- - States
- - Defaults
+- [Entitystate files](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#entitystate-files)
+ - [States](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#states)
+ - [Defaults](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#defaults)
 
 [AbieScript Animations Format](ENIM-Animations%3A-For-Resource-Pack-Artists)
 - Purpose
