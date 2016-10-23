@@ -1,6 +1,6 @@
-## ENIM Json Model Format
+# Note: This page is still under construction
 Entity JSON model files contain model element definitions and animation declarations. The structure for these files mirrors the 1.8 block model system, using both model definition files in the `models/entity` directory and "entitystate" files in the `entitystates` directory.
-#### Model Definition Files
+## Model Definition Files
 Below is an example of a model definition file.
 ```JSON
 {
@@ -39,6 +39,36 @@ Below is an example of a model definition file.
     }
 }
 ```
+Model definition files contain five sections, of which at least one must be present. These are:
+* [Properties](#properties): Properties control various aspects of the model, such as the nameplate height and held item positions.
+* [Imports](#imports): Imports are references to elements or animations in other files.
+* [Elements](#elements): Elements are the cuboid definitions that make up the model.
+* [Element Overrides](#overrides): Overrides enable the default transformations for elements to be overridden.
+* [Animations](#animations): Animations define how the model moves under certain conditions.
+
+### Properties
+Properties are model attributes that are not part of the other categories. They are defined in the `properties` tag. The complete list of properties are as follows:
+* `nameplate`: The height at which an entity's custom name is rendered with this model.
+
+#### Example properties tag
+```JSON
+    "properties": {
+        "nameplate": 16
+    }
+```
+
+### Imports
+Imports can be used to inherit elements and animations from other models. Properties cannot be imported. Imports are referenced by using the model file location (relative to `/models/entity`) as the key and an array of element or animations names as the value. Animation imports are prefixed by the string `animations:`; elements are not prefixed. All elements or all animations can be imported using the special name `*`. It follows that to import everything from a certain model, use `"file_to_import": ["*","animations:*"]`.
+
+#### Example imports tag
+```JSON
+    "imports": {
+        "creeper": ["body","head"],
+        "bunkernine:splootch": ["animations:idle"]
+    }
+```
+In this example, the elements `body` and `head` are imported from the file `minecraft:creeper` and the idle animation from `bunkernine:splootch`.
+
 Here's the breakdown:
 * **Imports:** These are properties imported from other files. Each key is a resource location pointing to a `.json` file relative to the `/models/entity` directory. The one in the example points to `assets/enim/models/entity/entityImport.json`. Each value in the array is the name of the property to import. If the value is prefixed by `animations:`, it is treated as an animation, otherwise it is treated as an element. A special value `"*"`can be used to import all the elements or animations in a particular file. You can only import properties defined within the import file; imports will not be recursively imported.
 * **Elements:** This is similar to the elements used in block models, but with slightly different syntax.
