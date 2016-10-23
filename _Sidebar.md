@@ -10,9 +10,8 @@
  - [Defaults](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#defaults)
 
 [AbieScript Animations Format](ENIM-Animations%3A-For-Resource-Pack-Artists)
-- Purpose
-- Defines
-- Valid identifiers
+- [Why AbieScript?](ENIM-Animations%3A-For-Resource-Pack-Artists#why-abiescript)
+- [Defines](ENIM-Animations%3A-For-Resource-Pack-Artists#defines)
 - Frames
 - Commands
-- Keywords
+- [Keyword List](ENIM-Animations%3A-For-Resource-Pack-Artists#keyword-list)
