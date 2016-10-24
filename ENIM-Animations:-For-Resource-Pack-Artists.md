@@ -19,7 +19,53 @@ rotate sine rear_right  +30 -0 -0
 Customizable animations are essential to ENIM and they must work with arbitrary model parts. To this end, an animation format must be easy to write and understand as well as be flexible. The JSON model format is simply too verbose toward this end. AbieScript is a command-based language that specifies a sequence of transformations (rotations and translations) of symbolic model elements called [defines](#defines). When resources are reloaded, these scripts are translated into the animations for a model.
 
 ### Defines
-Defines are declared with the keyword `define`. A define name must be unique within the animation and must be a valid identifier. Valid identifiers are made up of only letters, numbers, and underscores, and start with a letter. AbieScript identifiers are case-sensitive. This means that `element`, `ELEMENT`, and `Element` are all different. Define declarations may be located anywhere within the file, but they typically appear at the top, before the frame definitions.
+Defines are declared with the keyword `define`. A define name must be unique within the animation and must be a valid identifier. Valid identifiers are made up of only letters, numbers, and underscores, and start with a letter. AbieScript identifiers are case-sensitive. This means that `element`, `ELEMENT`, and `Element` are all different. Define declarations may be located anywhere within the file, but they typically appear at the top, before the frame definitions. Defines are used as aliases for model elements and are matched with model elements in model files.
+
+### Frames
+Frames compose the main body of an AbieScript file. They contain commands called [anemes](#anemes), which specify transformations on the defines. Frames and anemes are listed in time order. Below are some examples of frames:
+```
+rotate element -0 -0 -0
+
+shift sine element -0 -4 -0
+
+over 12
+rotate cosine element -0 +12 -0
+
+over 6
+{
+shift element -0 +6 +2
+rotate element +30 -0 -0
+}
+
+{
+rotate element -0 +20 -0
+rotate sine element +30 -0 -0
+}
+```
+A frame is composed of at least one aneme. If there are multiple anemes in a frame, there are enclosed in braces. Multiple anemes not enclosed in braces are considered separate frames. A frame may optionally be preceded by a modifier, which changes the behavior of the whole frames.
+
+### Commands
+This is the complete list of commands in AbieScript. They are divided into three sections:
+* [Anemes](#anemes): Define transformations for defines.
+* [Modifiers](#modifiers): Control the behavior of frames.
+* [Non-Frame](#non-frame): Commands not related to frames.
+
+#### Anemes
+```
+rotate|shift <define> <x> <y> <z>
+rotate|shift <style> <define> <x> <y> <z>
+rotate|shift <style> <period> <define> <x> <y> <z>
+```
+Anemes are made up of three parts: the command name, style, and transformation values.  
+**Command names:**
+* `rotate`: Rotates the define.
+* `shift`: Translates the define.
+
+**Styles:**
+* `linear`: Values are treated as simple rotations and translations by the given amount.
+* `sine`: Values are treated as the amplitude of a sine wave.
+* `cosine`: Values are treated as the distance between the peak and trough of a cosine wave.
+The period for each style stretches or compresses the range of values covered by the sine and cosine functions. 
 
 * **Frame Definitions:** These are `rotate` and `shift` statements enclosed in braces, representing one frame. Frames are ordered sequentially, but the order of statements within a frame does not matter. If there is only one statement, the braces are optional. Each frame may optionally contain a modifier directly before the opening brace (or before the statement in the case of omitted braces).
   * **Modifiers**
