@@ -16,5 +16,6 @@
 - [Commands](ENIM-Animations%3A-For-Resource-Pack-Artists#commands)
  - [Anemes](ENIM-Animations%3A-For-Resource-Pack-Artists#anemes)
  - [Modifiers](ENIM-Animations%3A-For-Resource-Pack-Artists#modifiers)
- - Non-Frame
+ - [Non-Frame](ENIM-Animations%3A-For-Resource-Pack-Artists#non-frame)
+- [Comments](ENIM-Animations%3A-For-Resource-Pack-Artists#comments)
 - [Keyword List](ENIM-Animations%3A-For-Resource-Pack-Artists#keyword-list)
