@@ -52,9 +52,9 @@ This is the complete list of commands in AbieScript. They are divided into three
 
 #### Anemes
 ```
-rotate|shift <define> <x> <y> <z>
-rotate|shift <style> <define> <x> <y> <z>
-rotate|shift <style> <period> <define> <x> <y> <z>
+<name> <define> <x> <y> <z>
+<name> <style> <define> <x> <y> <z>
+<name> <style> <period> <define> <x> <y> <z>
 ```
 Anemes are made up of three parts: the command name, style, and transformation values.  
 **Command names:**
@@ -65,20 +65,33 @@ Anemes are made up of three parts: the command name, style, and transformation v
 * `linear`: Values are treated as simple rotations and translations by the given amount.
 * `sine`: Values are treated as the amplitude of a sine wave.
 * `cosine`: Values are treated as the distance between the peak and trough of a cosine wave.
-The period for each style stretches or compresses the range of values covered by the sine and cosine functions. 
+The period for each style stretches or compresses the range of values covered by the sine and cosine functions. For example, a period of `2` allows the sinusoids to cover two periods (0 to 4pi).
 
-* **Frame Definitions:** These are `rotate` and `shift` statements enclosed in braces, representing one frame. Frames are ordered sequentially, but the order of statements within a frame does not matter. If there is only one statement, the braces are optional. Each frame may optionally contain a modifier directly before the opening brace (or before the statement in the case of omitted braces).
-  * **Modifiers**
-    * `over <frames>`: This modifier causes the frame to be interpolated *over* the specified number of frames. Statements are executed so that the end result as specified is finished after the specified number of frames.
-    * `repeat <times>`: This causes the frame to be repeated the given number of times. Both `rotate` and `shift` statements are applied repeatedly.
-  * **Statements:** Statements are commands which specify rotation and translation for a particular part. Each statement may specify a style; this can be one of `linear`, `sine`, or `cosine`. The default style is `linear`. As well, a statement may specify a period with a style. The period is an unsigned integer representing the period of the sinusoid (in the case of `sine` and `cosine`). The period repeats the statement the specified number of times within the frame, and is used to control the period of sinusoidal animations. The default period is `1`. Different statements within the same frame can refer to the same part provided that they act on different attributes. That is, `shift`, `rotate`, `shift sine`, `rotate cosine`, etc. can refer to the same part in the same frame.
-    * `rotate [<style> [period]] <part> <x> <y> <z>`: Rotates the angles of the specified part by the specified degrees. The decimal or sign is required for whole values; however, it is preferred to use the sign. Either `+0` or `-0` can be used to mean "no rotation."
-    * `shift [<style> [period]] <part> <x> <y> <z>`: Translates the specified part by the specified distance in block-pixels. The part's rotation origin is kept in the same location relative to the part.
-    * `pause <frames>`: Does nothing for the specified number of frames. This statement cannot be used with modifiers or with other statements.
-* **Non-Frame Statements**: These statements do not make up frames, but they provide additional data for the animation.
-  * `define <part>`: Defines a part for reference from other statements. The part must be alphanumeric (optionally with underscores) and begin with a letter. `define` statements can appear anywhere in the animation file, but conventionally are listed at the beginning of the file.
-  * `freq <factor>`: This is analogous to `frametime` in texture animations. The `freq` statement slows down the entire animation by the specified factor, which must be a natural number. It is an error for more than one `freq` statement to appear in the same file.
-* **Comments:** Comments are completely optional and may appear anywhere within the file. Comments begin with the `#` symbol and continue until the end of the line. There are no multiline comments.
+#### Pause
+`pause <frames>`  
+Although not technically an aneme, the `pause` command is a syntax shortcut for a frame with no transformations. The number specified is the number of ticks to pause.
+
+#### Modifiers
+```
+repeat <times>
+over <frames>
+```
+Modifiers are placed before a frame. They change the application of the frame depending on the modifier.
+* `repeat`: Repeats the frame transformations the given number of times.
+* `over`: Interpolates the frame transformations over the given number of frames.
+
+#### Non-Frame
+Non-frame statements are not directly related to frame definitions. The non-frame commands are as follows:
+* `define`: Declares a define. These commands may appear anywhere within the file, but they typically appear at the top.
+* `freq`: Sets the length of a frame, in ticks. For example, a `freq` of `3` makes each frame three ticks long. This value defaults to `1` if not specified. At most one `freq` command may appear in a file, and its value applies to all frames regardless of the location of the `freq` command.
+
+### Comments
+Comments may appear anywhere in the file. They begin with the hash character (`#`) and continue until the end of the line. There are no multiline comments. Some comment examples:
+```
+#this is a comment
+#this is another comment
+freq 7 #yet another comment
+```
 
 ### Keyword List
 Below is a list of the AbieScript keywords. These identifiers may not be used as a define name.
