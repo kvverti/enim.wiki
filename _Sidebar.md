@@ -12,6 +12,9 @@
 [AbieScript Animations Format](ENIM-Animations%3A-For-Resource-Pack-Artists)
 - [Why AbieScript?](ENIM-Animations%3A-For-Resource-Pack-Artists#why-abiescript)
 - [Defines](ENIM-Animations%3A-For-Resource-Pack-Artists#defines)
-- Frames
-- Commands
+- [Frames](ENIM-Animations%3A-For-Resource-Pack-Artists#frames)
+- [Commands](ENIM-Animations%3A-For-Resource-Pack-Artists#commands)
+ - [Anemes](ENIM-Animations%3A-For-Resource-Pack-Artists#anemes)
+ - [Modifiers](ENIM-Animations%3A-For-Resource-Pack-Artists#modifiers)
+ - Non-Frame
 - [Keyword List](ENIM-Animations%3A-For-Resource-Pack-Artists#keyword-list)
