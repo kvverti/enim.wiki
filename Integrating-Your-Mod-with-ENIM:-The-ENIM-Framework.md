@@ -48,3 +48,7 @@ All the base render classes share certain methods that clients may use or overri
 * `boolean shouldRender(T)`: Clients may override this method to control the circumstances under which the entity is rendered.
 * `void preRender(T, EntityInfo)`: Clients may override this method to perform any necessary logic before the entity is rendered. **Important: subclasses _must_ call `super.preRender(entity, info)` _before_ performing any custom logic.**
 * `void postRender(T, EntityInfo)`: Clients may override this method to perform any necessary logic after the entity is rendered. **Important: subclasses _must_ call `super.postRender(entity, info)` _after_ performing any custom logic.**
+
+## The Model System
+*(package kvverti.enim.model)*  
+This section describes the in-memory representation of custom entity models. See the [ENIM Json Model Format](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists) for details on the resource pack side. The model system provides access to the models loaded from resource packs in a manner which mirrors the structure of custom models in resource packs. The main classes in the model system are given below:
