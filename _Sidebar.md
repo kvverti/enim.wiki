@@ -31,3 +31,11 @@
  - [ENIMTileEntityRender\<T\>](Integrating-Your-Mod-with-ENIM%3A-The-ENIM-Framework#enimtileentityrendert)
  - [Other Classes](Integrating-Your-Mod-with-ENIM%3A-The-ENIM-Framework#other-classes)
  - [Methods](Integrating-Your-Mod-with-ENIM%3A-The-ENIM-Framework#methods-of-the-render-classes)
+- [The Model System](Integrating-Your-Mod-with-ENIM%3A-The-ENIM-Framework#the-model-system)
+ - [EntityState](Integrating-Your-Mod-with-ENIM%3A-The-ENIM-Framework#entitystate)
+ - [EntityModel](Integrating-Your-Mod-with-ENIM%3A-The-ENIM-Framework#entitymodel)
+ - [ModelProperties](Integrating-Your-Mod-with-ENIM%3A-The-ENIM-Framework#modelproperties)
+   - [OriginPoint](Integrating-Your-Mod-with-ENIM%3A-The-ENIM-Framework#originpoint)
+ - ModelElement
+ - Animation
+   - Type
