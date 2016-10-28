@@ -51,7 +51,7 @@ All the base render classes share certain methods that clients may use or overri
 
 ## The Model System
 *(package kvverti.enim.model)*  
-This section describes the in-memory representation of custom entity models. See the [ENIM Json Model Format](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists) for details on the resource pack side. The model system provides access to the models loaded from resource packs in a manner which mirrors the structure of custom models in resource packs. The main classes in the model system are given below:
+This section describes the in-memory representation of custom entity models. See the [ENIM Json Model Format](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists) for details on the resource pack side. The model system provides access to the models loaded from resource packs in a manner which mirrors the structure of custom models in resource packs. All properties are read-only and immutable; these classes cannot be used to change custom models. The main classes in the model system are given below:
 * [EntityState](#entitystate): Contains information from the [entitystate](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#entitystate-files) file for the entity.
 * [EntityModel](#entitymodel): Represents the [entity model](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#model-defintion-files) as loaded from the resources.
 * [ModelProperties](#modelproperties): The [model properties](ENIM-Json-Model-Format%3A-For-Resource-Pack-Artists#properties), such as nameplate height and held item positions.
@@ -72,3 +72,14 @@ The `EntityModel` class represents a complete model from the models directory in
 * `elements()`: An `ImmutableSet` of the model elements, as instances of `ModelElement`.
 * `getElement(String)`: A convenience to get the model element with the given name.
 * `animations()`: An `ImmutableMap` associating the different types of animations with their animations. The keys are of type `Animation.Type` and values of type `Animation`. The map only contains keys which are present in the model file, that is, are imported or explicitly defined animations.
+
+### ModelProperties
+This class contains the various model properties defined in the entity model file. Properties will be added or deprecated in this class when the model system adds or removes properties. 
+* `nameplate()`: The height at which the custom name of the entity is rendered, as a `float`.
+* `leftHand()`: The origin for items held in the left hand, as an [OriginPoint](#originpoint).
+* `rightHand()`: The origin for items held in the right hand, as an [OriginPoint](#originpoint).
+
+#### OriginPoint
+OriginPoints associate a point in the render coordinate space with the name of a model element. The point will undergo the same transformations as its parent element.
+* `parent`: The name of the parent element present in this model.
+* `coords`: The point of origin as a `Vec3f`.
