@@ -158,12 +158,13 @@ Animations control how the model moves. The different types of animations, in in
 * `moving`: For when the entity is in motion.
 * `swimming`: When the entity is in or under water.
 * `airborne`: When the entity is in the air.
+* `tracking`: When the entity (a hostile mob) is targeting the player or another entity.
 * `jump`: Plays once when the entity jumps.
 * `attack`: Plays when the entity attacks.
 * `damage`: Plays when the entity is damaged.
 * `greeting`: Plays upon the start of player interaction (right click).
 * `parting`: Plays upon the end of player interaction (right click).
-The animation types `idle`, `moving`, `swimming`, and `airborne` are looped; the others are played once when conditions are satisfied. Within each type tag are the following:
+The animation types `idle`, `moving`, `swimming`, `airborne`, and `tracking` are looped; the others are played once when conditions are satisfied. Within each type tag are the following:
 * `script`: The [AbieScript](ENIM-Animations%3A-For-Resource-Pack-Artists) file, relative to `models/animations`, that contains the animations definition.
 * `with`: A map that associates the script's [defines](ENIM-Animations%3A-For-Resource-Pack-Artists#defines) with the model's elements.
 
@@ -226,6 +227,7 @@ Entitystate files contain two sections:
 The set of states for an entity is hardcoded, but each state can be customized with completely different models and textures. The complete list of state attributes is as follows:
 * `model`: The model file (relative to `models/entity/`) that contains the model for the state. This must be an entity model, not a block or item model.
 * `texture`: The texture to use for the model (relative to `textures/`).
+* `overlay`: The texture overlay. The overlay is used for "bright" textures such as spider and enderman eyes.
 * `size`: The texture width and height. The texture size should be a whole factor of the size of the texture image, depending on the resolution of the image. Typical sizes are `[64,32]` and `[64,64]`.
 * `y`: The rotation of the model about the vertical axis, in degrees. There are no restrictions on the value of the rotation.
 * `scale`: The scale of the whole model relative to the point `[8,0,8]`. This point is the lower center of the model. The entire model coordinates, including those used in the `properties` tag, are scaled.
@@ -234,6 +236,7 @@ Only the `model` attribute is required. The others may be taken from the `defaul
 ### Defaults
 If many states have the same attributes, such as texture or size, these can be put in the `defaults` tag to reduce repetition. The following attributes may be put in the `defaults` tag (everything except `model`):
 * `texture`
+* `overlay`
 * `size`
 * `y`
 * `scale`
