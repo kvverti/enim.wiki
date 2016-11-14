@@ -164,7 +164,9 @@ Animations control how the model moves. The different types of animations, in in
 * `damage`: Plays when the entity is damaged.
 * `greeting`: Plays upon the start of player interaction (right click).
 * `parting`: Plays upon the end of player interaction (right click).
+
 The animation types `idle`, `moving`, `swimming`, `airborne`, and `tracking` are looped; the others are played once when conditions are satisfied. Within each type tag are the following:
+* `scaled`: (Optional) when `true`, the animation speed is related to the speed of the entity.
 * `script`: The [AbieScript](ENIM-Animations%3A-For-Resource-Pack-Artists) file, relative to `models/animations`, that contains the animations definition.
 * `with`: A map that associates the script's [defines](ENIM-Animations%3A-For-Resource-Pack-Artists#defines) with the model's elements.
 
