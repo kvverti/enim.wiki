@@ -65,6 +65,7 @@ Anemes are made up of three parts: the command name, style, and transformation v
 * `linear`: Values are treated as simple rotations and translations by the given amount.
 * `sine`: Values are treated as the amplitude of a sine wave.
 * `cosine`: Values are treated as the distance between the peak and trough of a cosine wave.
+
 The period for each style stretches or compresses the range of values covered by the sine and cosine functions. For example, a period of `2` allows the sinusoids to cover two periods (0 to 4pi).
 
 #### Pause
