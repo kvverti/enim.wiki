@@ -83,3 +83,16 @@ This class contains the various model properties defined in the entity model fil
 OriginPoints associate a point in the render coordinate space with the name of a model element. The point will undergo the same transformations as its parent element.
 * `parent`: The name of the parent element present in this model.
 * `coords`: The point of origin as a `Vec3f`.
+
+### ModelElement
+The ModelElement class is a structure that contains the information for a single element of a model. Properties will be added or deprecated in this class when the model system adds or removes properties.
+* `name()`: The element name, as a `String`.
+* `parent()`: The name of the parent element of this element, as a `String`. Returns `null` if there is no parent.
+* `from()`: The lowest vertex of this element, as a `Vec3f`.
+* `to()`: The highest vertex, as a `Vec3f`.
+* `uv()`: The texture coordinates of the element, as an `int[]` of length two.
+* `origin()`: The origin of transformation of the element, as a `Vec3f`.
+* `rotation()`: The rotation of the element in degrees, as a `Vec3f`.
+* `scale()`: The scale of the element, as a `float`.
+* `isTranslucent()`: Whether the element should be rendered as translucent.
+* `isHead()`: Whether this element represents a head.
