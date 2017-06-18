@@ -1,4 +1,4 @@
-# Note: This page, like ENIM itself, is a work in progress and may be updated some time after features are added to ENIM.
+## Note: Up-to-date documentation for APIs (such as the animation system) can be found in doc comments in the code which may be run through a documentation generator. Therefore, code documentation wiki pages are unlikely to be updated.
 ENIM provides a framework for adding customizable entity models. However, by default no entities have custom models. Vanilla entities come bundled with ENIM itself, but mod-added entities need to be added separately. This page describes the ENIM entity render framework and the steps necessary to add custom models to the entities in your mod.
 
 ## The RenderState Format
