@@ -18,7 +18,35 @@ rotate sine rear_right  +30 -0 -0
 Customizable animations are essential to ENIM and they must work with arbitrary model parts. To this end, an animation format must be easy to write and understand as well as be flexible. The JSON model format is simply too verbose toward this end. AbieScript is a command-based language that specifies a sequence of transformations (rotations and translations) of symbolic model elements called [defines](#defines). When resources are reloaded, these scripts are translated into the animations for a model.
 
 ### Defines
-Defines are declared with the keyword `define`. A define name must be unique within the animation and must be a valid identifier. Valid identifiers are made up of only letters, numbers, and underscores, and start with a letter. AbieScript identifiers are case-sensitive. This means that `element`, `ELEMENT`, and `Element` are all different. Define declarations must appear at the top before the frame definitions. Defines are used as aliases for model elements and are matched with model elements in model files.
+Defines are declared with the keyword `define`. A define name must be unique within the animation and must be a valid identifier. Valid identifiers are made up of only letters, numbers, and underscores, and start with a letter. AbieScript identifiers must be lowercase. Define declarations must appear at the top before the frame definitions. Defines are used as aliases for model elements and are matched with model elements in model files.
+
+### Functions
+Functions control how a model element is transformed. Functions are local to the file in which they are defined, unless they are defined in the special `functions.abie` file in any namespace. Functions are defined with this syntax.
+```
+function <name> => <body> ;
+```
+Note that, of all AbieScript commands, this is the only one to have an end token (the semicolon). The name may be any valid identifier (even one used for a define). When referring to functions defined in other mod namespaces, prefix the function the same as any resource location. The function body is a mathematical expression consisting of basic operators (`+ - * / % **`) and calls to other functions. Every function has one parameter, `t`.
+
+AbieScript also has builtin functions in the `minecraft` namespace as follows. Some builtin functions take more than one parameter.
+* `abs`: Absolute value
+* `sin`: Sine
+* `cos`: Cosine
+* `tan`: Tangent
+* `asin`: Arcsine
+* `acos`: Arccosine
+* `atan`: Arctangent
+* `arg(y, x)`: Angle between the point (x, y) and the x-axis
+* `log`: Natural logarithm
+* `floor`: Floor function
+* `ceil`: Ceiling function
+* `max(a, b)`: Maximum of a and b
+* `min(a, b)`: Minimum of a and b
+* `clamp(a, min, max)`: Return the value between min and max closest to a
+* `sqrt`: Square root
+* `cbrt`: Cube root
+* `sgn`: Sign or signum function
+
+There are also two builtin constant values, `e` and `pi`.
 
 ### Frames
 Frames compose the main body of an AbieScript file. They contain commands called [anemes](#anemes), which specify transformations on the defines. Frames and anemes are listed in time order. Below are some examples of frames:
@@ -51,20 +79,15 @@ This is the complete list of commands in AbieScript. They are divided into three
 
 #### Anemes
 ```
-<name> [<style> <period> <offset>] <define> <x> <y> <z>
+<name> [<function> <period> <offset>] <define> <x> <y> <z>
 ```
 Anemes are made up of three parts: the command name, style, and transformation values.  
 **Command names:**
 * `rotate`: Rotates the define.
 * `shift`: Translates the define.
 
-**Styles:**
-* `linear`: Values are treated as simple rotations and translations by the given amount.
-* `sine`: Values are treated as the amplitude of a sine wave.
-* `cosine`: Values are treated as the distance between the peak and trough of a cosine wave.
-
-The period for each style stretches or compresses the range of values covered by the sine and cosine functions. For example, a period of `2` allows the sinusoids to cover two periods (0 to 4pi). The offset shifts the domain over which the define is transformed, also known as a _phase shift_. Mathematically, the complete transformation for an aneme is given by:
-`T(t) = <x/y/z> * <style>(<period> * t + <offset>)`.
+The optional function is the name of a global or local function. Global functions from other mod domains must be qualified. The period for each function stretches or compresses the range of values covered by the function. For example, a period of `2` allows sinusoids to cover two periods (0 to 4pi). The offset shifts the domain over which the define is transformed, also known as a _phase shift_. Mathematically, the complete transformation for an aneme is given by:
+`T(t) = <x/y/z> * <function>(<period> * t + <offset>)`.
 
 #### Pause
 `pause <frames>`  
@@ -83,7 +106,8 @@ Modifiers are placed before a frame. They change the application of the frame de
 
 #### Non-Frame
 Non-frame statements are not directly related to frame definitions. The non-frame commands are as follows:
-* `define`: Declares a define. These commands may appear anywhere within the file, but they typically appear at the top.
+* `define`: Declares a define. Defines are names that represent model elements.
+* `function`: Defines a function. Functions are optionally applied to anemes. Functions may be defined in any AbieScript file between defines and the freq, where these functions are only visible in the file. Globally visible functions are defined in the special file `functions.abie`, which contains only function definitions.
 * `freq`: Sets the length of a frame, in ticks. For example, a `freq` of `3` makes each frame three ticks long. This value defaults to `1` if not specified. At most one `freq` command may appear after define declarations and before frames, and its value applies to all frames.
 
 ### Comments
@@ -96,14 +120,12 @@ freq 7 #yet another comment
 
 ### Keyword List
 Below is a list of the AbieScript keywords. These identifiers may not be used as a define name.
-* cosine
 * define
 * freq
+* function
 * init
-* linear
 * over
 * pause
 * repeat
 * rotate
 * shift
-* sine
