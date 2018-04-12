@@ -88,7 +88,7 @@ Below is an example of a model definition file for the chicken.
 ```
 Model definition files contain five sections, all of which are optional. These are:
 * [Properties](#properties): Properties control various aspects of the model, such as the nameplate height and held item positions.
-* [Imports](#imports): Imports are references to elements or animations in other files.
+* [Parents](#parents): Imports are references to elements or animations in other files.
 * [Elements](#elements): Elements are the cuboid definitions that make up the model.
 * [Element Overrides](#overrides): Overrides enable the default transformations for elements to be overridden.
 * [Animations](#animations): Animations define how the model moves under certain conditions.
@@ -115,7 +115,7 @@ Properties are model attributes that are not part of the other categories. They 
 ### Parents
 The model system uses a simple multiple-inheritance mechanism to inherit from other models. Parents are referenced by using the model file locations (relative to `models/entity/`) as values in a list. The entirety of the model is inherited, including animations, elements, properties, and overrides. Additionally, if multiple parent models define the same feature, the rightmost parent model's definition is used for those features. Parent models are not checked for consistency (that is, elements referred to in the model need not be defined), and child models are expected to provide the missing definitions.
 
-#### Example imports tag
+#### Example parents tag
 ```JSON
 "parents": ["creeper","bunkernine:splootch"]
 ```
